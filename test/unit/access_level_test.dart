@@ -145,7 +145,15 @@ void main() {
       expect(uri.host, equals('wa.me'));
       expect(uri.path, contains(expectedNumber));
       expect(uri.queryParameters['text'], contains('user@example.com'));
-      expect(uri.queryParameters['text'], contains('Rp 39.000'));
+      expect(uri.queryParameters['text'], contains('Rp ${BusinessConfig.lifetimePrice.toInt()}'));
+
+      final promoUri = BusinessConfig.getWhatsAppConfirmationUri(
+        userEmail: 'user@example.com',
+        voucherCode: 'THREADS39',
+        finalAmount: 39000,
+      );
+      expect(promoUri.queryParameters['text'], contains('Rp 39000'));
+      expect(promoUri.queryParameters['text'], contains('Kode Promo: THREADS39'));
     });
 
     test('AppUserInfo telemetry serialization and getters', () {
