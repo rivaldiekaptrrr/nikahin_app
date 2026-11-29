@@ -7658,10 +7658,11 @@ class $$WeddingProfilesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (weddingExpensesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingExpenseTableData
+                          WeddingExpenseTableData,
+                          $WeddingExpensesTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7672,17 +7673,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingExpensesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingGuestsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingGuestTableData
+                          WeddingGuestTableData,
+                          $WeddingGuestsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7693,17 +7693,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingGuestsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingVendorsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingVendorTableData
+                          WeddingVendorTableData,
+                          $WeddingVendorsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7714,17 +7713,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingVendorsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingTasksRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingTaskTableData
+                          WeddingTaskTableData,
+                          $WeddingTasksTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7735,17 +7733,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingTasksRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingCommitteeMembersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingCommitteeTableData
+                          WeddingCommitteeTableData,
+                          $WeddingCommitteeMembersTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7756,17 +7753,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingCommitteeMembersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingEventsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingEventTableData
+                          WeddingEventTableData,
+                          $WeddingEventsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7777,17 +7773,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingEventsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingSeserahansRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingSeserahanTableData
+                          WeddingSeserahanTableData,
+                          $WeddingSeserahansTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7798,17 +7793,16 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingSeserahansRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                       if (weddingDocumentsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingProfileTableData,
                           $WeddingProfilesTable,
-                          WeddingDocumentTableData
+                          WeddingDocumentTableData,
+                          $WeddingDocumentsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingProfilesTableReferences
@@ -7819,10 +7813,8 @@ class $$WeddingProfilesTableTableManager
                                 table,
                                 p0,
                               ).weddingDocumentsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.weddingProfileId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'wedding_profile_id',
                           typedResults: items,
                         ),
                     ];
@@ -8338,19 +8330,15 @@ class $$WeddingExpensesTableTableManager
                         >
                       >(state) {
                         if (weddingProfileId) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.weddingProfileId,
-                                    referencedTable:
-                                        $$WeddingExpensesTableReferences
-                                            ._weddingProfileIdTable(db),
-                                    referencedColumn:
-                                        $$WeddingExpensesTableReferences
-                                            ._weddingProfileIdTable(db)
-                                            .id,
-                                  )
-                                  as T;
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.weddingProfileId,
+                            referencedTable: $$WeddingExpensesTableReferences
+                                ._weddingProfileIdTable(db),
+                            referencedColumn: $$WeddingExpensesTableReferences
+                                ._weddingProfileIdTable(db)
+                                .id,
+                          ) as T;
                         }
 
                         return state;
@@ -8358,10 +8346,11 @@ class $$WeddingExpensesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (weddingPaymentTermsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingExpenseTableData,
                           $WeddingExpensesTable,
-                          WeddingPaymentTermTableData
+                          WeddingPaymentTermTableData,
+                          $WeddingPaymentTermsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingExpensesTableReferences
@@ -8372,10 +8361,8 @@ class $$WeddingExpensesTableTableManager
                                 table,
                                 p0,
                               ).weddingPaymentTermsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.expenseId == item.expenseId,
-                              ),
+                          currentColumn: 'expense_id',
+                          referencedColumn: 'expense_id',
                           typedResults: items,
                         ),
                     ];
@@ -8742,19 +8729,15 @@ class $$WeddingPaymentTermsTableTableManager
                     >
                   >(state) {
                     if (expenseId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.expenseId,
-                                referencedTable:
-                                    $$WeddingPaymentTermsTableReferences
-                                        ._expenseIdTable(db),
-                                referencedColumn:
-                                    $$WeddingPaymentTermsTableReferences
-                                        ._expenseIdTable(db)
-                                        .expenseId,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.expenseId,
+                        referencedTable: $$WeddingPaymentTermsTableReferences
+                            ._expenseIdTable(db),
+                        referencedColumn: $$WeddingPaymentTermsTableReferences
+                            ._expenseIdTable(db)
+                            .expenseId,
+                      ) as T;
                     }
 
                     return state;
@@ -9140,17 +9123,15 @@ class $$WeddingGuestsTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable: $$WeddingGuestsTableReferences
-                                    ._weddingProfileIdTable(db),
-                                referencedColumn: $$WeddingGuestsTableReferences
-                                    ._weddingProfileIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable: $$WeddingGuestsTableReferences
+                            ._weddingProfileIdTable(db),
+                        referencedColumn: $$WeddingGuestsTableReferences
+                            ._weddingProfileIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -9591,18 +9572,15 @@ class $$WeddingVendorsTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable: $$WeddingVendorsTableReferences
-                                    ._weddingProfileIdTable(db),
-                                referencedColumn:
-                                    $$WeddingVendorsTableReferences
-                                        ._weddingProfileIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable: $$WeddingVendorsTableReferences
+                            ._weddingProfileIdTable(db),
+                        referencedColumn: $$WeddingVendorsTableReferences
+                            ._weddingProfileIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -10018,17 +9996,15 @@ class $$WeddingTasksTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable: $$WeddingTasksTableReferences
-                                    ._weddingProfileIdTable(db),
-                                referencedColumn: $$WeddingTasksTableReferences
-                                    ._weddingProfileIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable: $$WeddingTasksTableReferences
+                            ._weddingProfileIdTable(db),
+                        referencedColumn: $$WeddingTasksTableReferences
+                            ._weddingProfileIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -10465,19 +10441,17 @@ class $$WeddingCommitteeMembersTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable:
-                                    $$WeddingCommitteeMembersTableReferences
-                                        ._weddingProfileIdTable(db),
-                                referencedColumn:
-                                    $$WeddingCommitteeMembersTableReferences
-                                        ._weddingProfileIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable:
+                            $$WeddingCommitteeMembersTableReferences
+                                ._weddingProfileIdTable(db),
+                        referencedColumn:
+                            $$WeddingCommitteeMembersTableReferences
+                                ._weddingProfileIdTable(db)
+                                .id,
+                      ) as T;
                     }
 
                     return state;
@@ -10901,19 +10875,15 @@ class $$WeddingEventsTableTableManager
                         >
                       >(state) {
                         if (weddingProfileId) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.weddingProfileId,
-                                    referencedTable:
-                                        $$WeddingEventsTableReferences
-                                            ._weddingProfileIdTable(db),
-                                    referencedColumn:
-                                        $$WeddingEventsTableReferences
-                                            ._weddingProfileIdTable(db)
-                                            .id,
-                                  )
-                                  as T;
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.weddingProfileId,
+                            referencedTable: $$WeddingEventsTableReferences
+                                ._weddingProfileIdTable(db),
+                            referencedColumn: $$WeddingEventsTableReferences
+                                ._weddingProfileIdTable(db)
+                                .id,
+                          ) as T;
                         }
 
                         return state;
@@ -10921,10 +10891,11 @@ class $$WeddingEventsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (weddingRundownItemsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           WeddingEventTableData,
                           $WeddingEventsTable,
-                          WeddingRundownItemTableData
+                          WeddingRundownItemTableData,
+                          $WeddingRundownItemsTable
                         >(
                           currentTable: table,
                           referencedTable: $$WeddingEventsTableReferences
@@ -10935,10 +10906,8 @@ class $$WeddingEventsTableTableManager
                                 table,
                                 p0,
                               ).weddingRundownItemsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.eventId == item.eventId,
-                              ),
+                          currentColumn: 'event_id',
+                          referencedColumn: 'event_id',
                           typedResults: items,
                         ),
                     ];
@@ -11326,19 +11295,15 @@ class $$WeddingRundownItemsTableTableManager
                     >
                   >(state) {
                     if (eventId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.eventId,
-                                referencedTable:
-                                    $$WeddingRundownItemsTableReferences
-                                        ._eventIdTable(db),
-                                referencedColumn:
-                                    $$WeddingRundownItemsTableReferences
-                                        ._eventIdTable(db)
-                                        .eventId,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.eventId,
+                        referencedTable: $$WeddingRundownItemsTableReferences
+                            ._eventIdTable(db),
+                        referencedColumn: $$WeddingRundownItemsTableReferences
+                            ._eventIdTable(db)
+                            .eventId,
+                      ) as T;
                     }
 
                     return state;
@@ -11742,19 +11707,15 @@ class $$WeddingSeserahansTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable:
-                                    $$WeddingSeserahansTableReferences
-                                        ._weddingProfileIdTable(db),
-                                referencedColumn:
-                                    $$WeddingSeserahansTableReferences
-                                        ._weddingProfileIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable: $$WeddingSeserahansTableReferences
+                            ._weddingProfileIdTable(db),
+                        referencedColumn: $$WeddingSeserahansTableReferences
+                            ._weddingProfileIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -12137,19 +12098,15 @@ class $$WeddingDocumentsTableTableManager
                     >
                   >(state) {
                     if (weddingProfileId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.weddingProfileId,
-                                referencedTable:
-                                    $$WeddingDocumentsTableReferences
-                                        ._weddingProfileIdTable(db),
-                                referencedColumn:
-                                    $$WeddingDocumentsTableReferences
-                                        ._weddingProfileIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.weddingProfileId,
+                        referencedTable: $$WeddingDocumentsTableReferences
+                            ._weddingProfileIdTable(db),
+                        referencedColumn: $$WeddingDocumentsTableReferences
+                            ._weddingProfileIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
