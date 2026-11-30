@@ -212,9 +212,20 @@
         "Firestore Collections & Rules: Menambahkan app_config/pricing (public read get, admin write), vouchers/{code} (authenticated get, admin list/CRUD anti-enumeration), voucher_redemptions/{orderId} (audit log lunas, server-only write), dan pending_orders/{orderId} (bridge metadata Midtrans server-only).",
         "Admin Console Integration: AdminDashboardScreen (lib/features/admin/presentation/) diubah menjadi konsol 3 tab (Pengguna, Voucher & Harga, Log Penukaran) dengan widgets/admin_voucher_tab.dart, admin_voucher_form_dialog.dart (potongan Rupiah/Persen dari harga default, Live Price Preview, kuota, tanggal kedaluwarsa, salin link promo ?promo=), dan admin_redemptions_tab.dart.",
         "Open Graph & Landing Page Positioning: Kartu OG (og-image.png) dan metadata tidak mencantumkan nominal harga agar aman saat harga default Rp 99.000, melainkan menekankan promo diskon kode voucher. DynamicPriceDisplay.tsx di Landing Page menampilkan Rp 99.000 + ajakan mengikuti Threads/Instagram resmi Nikahin bila belum membawa ?promo=.",
-        "Vercel Serverless Backend (TrackIt-backend): Menambahkan api/_lib/firebase-admin.ts, api/_lib/pricing-helper.ts, api/validate-voucher.ts, dan api/public-pricing.ts. Memperbarui api/charge-core-api.ts, api/create-snap-token.ts, serta api/midtrans-webhook.ts (atomic increment usedCount + log voucher_redemptions secara idempotent).",
-        "Landing Page & Client Propagation: landing-page/lib/attribution.ts & AttributionTracker.tsx menangkap ?promo=, ?ref=, dan UTM ke localStorage lalu meneruskannya ke URL Web PWA/QR Modal serta Meta Pixel/GA4, dengan DynamicPriceDisplay.tsx di PricingSection.",
-        "Flutter & Web PWA Paywall: main.dart menangkap ?promo=/ref dari URL Web ke AppPreferences; PendingVerificationScreen menampilkan rincian harga dinamis dari app_config/pricing serta kartu input kode promo expandable dan menyematkan voucherCode ke chargeMidtransCoreApi maupun konfirmasi WhatsApp manual."
+        "Vercel Serverless Backend (TrackIt-backend): Menambahkan api/_lib/firebase-admin.ts, api/_lib/pricing-helper.ts, api/_lib/settlement-helper.ts (transaksi Firestore idempoten untuk aktivasi user, voucher_redemptions, dan usedCount increment), api/validate-voucher.ts, dan api/public-pricing.ts. Memperbarui api/charge-core-api.ts, api/create-snap-token.ts, api/transaction-status.ts, serta api/midtrans-webhook.ts.",
+        "Landing Page & Client Propagation: landing-page/lib/attribution.ts & AttributionTracker.tsx menangkap ?promo=, ?ref=, dan UTM ke localStorage lalu meneruskannya ke URL Web PWA/QR Modal serta Meta Pixel/GA4. DynamicPriceDisplay.tsx tidak menampilkan nominal harga normal Rp 99.000 di landing page (menonjolkan 'Sekali Aktivasi Berdua / selamanya' dan ajakan promo Threads/Instagram) kecuali ?promo= valid aktif.",
+        "Flutter & Web PWA Paywall: main.dart menangkap ?promo=/ref dari URL Web ke AppPreferences; PendingVerificationScreen menampilkan rincian harga dinamis dari app_config/pricing, meneruskan harga diskon aktif ke PaymentChannelSelectionModal, serta menyematkan voucherCode ke chargeMidtransCoreApi maupun konfirmasi WhatsApp manual."
+      ]
+    },
+    {
+      "name": "Nikahin_Meta_CAPI_System",
+      "entityType": "MarketingAttributionArchitecture",
+      "observations": [
+        "Server-side Meta Conversions API (CAPI) untuk event Purchase diimplementasikan di TrackIt-backend/api/_lib/meta-capi.ts menargetkan Nikahin Web Pixel (ID 972654332267701, Graph API v21.0).",
+        "Dipanggil otomatis oleh processSettledOrder di TrackIt-backend/api/_lib/settlement-helper.ts (baik dari midtrans-webhook maupun polling transaction-status) khusus untuk appName === 'nikahin'.",
+        "Menggunakan transaksi Firestore pada pending_orders/{orderId} (metaCapiClaimedAt / metaCapiSentAt) dan event_id: orderId untuk menjamin deduplikasi dan pengiriman maksimal 1 kali per order.",
+        "Mengirim value sesuai nominal aktual yang dibayar (paidNumeric, IDR) serta melakukan SHA-256 hash pada email (em), userId (external_id), dan nomor HP (ph), plus meneruskan fbc/fbp mentah bila tersedia.",
+        "Konfigurasi Vercel: META_CAPI_TOKEN (EAA...) aktif di Production & Preview; META_TEST_EVENT_CODE hanya boleh aktif di Preview untuk pengujian Events Manager Test Events."
       ]
     }
   ],
@@ -293,6 +304,11 @@
       "from": "Nikahin_App_Core",
       "to": "Nikahin_Voucher_Attribution_System",
       "relationType": "tracksAttributionWith"
+    },
+    {
+      "from": "Nikahin_App_Core",
+      "to": "Nikahin_Meta_CAPI_System",
+      "relationType": "reportsPurchasesWith"
     }
   ]
 }
